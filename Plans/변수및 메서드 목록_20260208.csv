@@ -1,0 +1,349 @@
+파일명,네임스페이스,클래스명,멤버종류,이름,타입/반환형,파라미터,사용여부,전체등장횟수(대략),선언라인,역할설명(추정),비고,선언문(앞부분)
+AudioSet.cs,AudioPlayback.Core,AudioSet,Method,GetFiles,IReadOnlyList<string>,,사용됨,2,22,여러 오디오 파일(또는 A/B/C 세트)을 하나의 논리 단위로 묶는 데이터 모델,,"public IReadOnlyList<string> GetFiles()
+        {"
+AudioSet.cs,AudioPlayback.Core,AudioSet,Property,File1,string,,사용됨,4,18,오디오 파일 경로/세트 구성요소 저장,,public string File1 { get; }
+AudioSet.cs,AudioPlayback.Core,AudioSet,Property,File2,string,,사용됨,4,20,오디오 파일 경로/세트 구성요소 저장,,public string File2 { get; }
+Mp3Merger.cs,AudioFileMerger.Core,Mp3Merger,Method,Merge,void,"string sourceFile1, string sourceFile2, string destFile",사용됨,18,16,여러 mp3를 하나로 합치거나 이어붙이는 유틸,,"public static void Merge(string sourceFile1, string sourceFile2, string destFile)
+        {"
+Mp3Merger.cs,AudioFileMerger.Core,Mp3Merger,Method,Merge,void,"IEnumerable<string> sourceFiles, string destFile",사용됨,18,30,여러 mp3를 하나로 합치거나 이어붙이는 유틸,,"public static void Merge(IEnumerable<string> sourceFiles, string destFile)
+        {"
+PlaybackController.cs,AudioPlayback.Core,PlaybackController,Field,IsAnyRunning,bool,,사용됨,4,54,재생 상태 플래그,,public bool IsAnyRunning => IsSequenceRunning || IsSingleRunning || IsLoopSingleRunning;
+PlaybackController.cs,AudioPlayback.Core,PlaybackController,Field,_gate,object,,사용됨,11,20,오디오 재생을 순서/중단/상태와 함께 제어하는 컨트롤러,,private readonly object _gate = new();
+PlaybackController.cs,AudioPlayback.Core,PlaybackController,Method,CleanupAudio,void,,사용됨,6,363,오디오 재생을 순서/중단/상태와 함께 제어하는 컨트롤러,,"private void CleanupAudio()
+        {"
+PlaybackController.cs,AudioPlayback.Core,PlaybackController,Method,Dispose,void,,사용됨,21,375,재생 리소스 해제,,"public void Dispose()
+        {"
+PlaybackController.cs,AudioPlayback.Core,PlaybackController,Method,PlaySetAsync,Task,"AudioSet set, CancellationToken token",사용됨,4,179,오디오(단일/세트/연속) 재생 시작,,"public async Task PlaySetAsync(AudioSet set, CancellationToken token)
+        {"
+PlaybackController.cs,AudioPlayback.Core,PlaybackController,Method,PlayTrackWithSkipAsync,Task,"string filePath, CancellationToken sequenceToken",사용됨,4,292,오디오(단일/세트/연속) 재생 시작,,"private async Task PlayTrackWithSkipAsync(string filePath, CancellationToken sequenceToken)
+        {"
+PlaybackController.cs,AudioPlayback.Core,PlaybackController,Method,SequenceLoopAsync,Task,"Func<AudioSet?> getNextSet, CancellationToken token",사용됨,2,253,오디오 재생을 순서/중단/상태와 함께 제어하는 컨트롤러,,"private async Task SequenceLoopAsync(Func<AudioSet?> getNextSet, CancellationToken token)
+        {"
+PlaybackController.cs,AudioPlayback.Core,PlaybackController,Method,Skip,void,,사용됨,4,197,오디오 재생을 순서/중단/상태와 함께 제어하는 컨트롤러,,"public void Skip()
+        {"
+PlaybackController.cs,AudioPlayback.Core,PlaybackController,Method,StartSequence,void,Func<AudioSet?> getNextSet,사용됨,7,60,오디오 재생을 순서/중단/상태와 함께 제어하는 컨트롤러,,"public void StartSequence(Func<AudioSet?> getNextSet)
+        {"
+PlaybackController.cs,AudioPlayback.Core,PlaybackController,Method,StartSequence,void,IReadOnlyList<AudioSet> sets,사용됨,7,85,오디오 재생을 순서/중단/상태와 함께 제어하는 컨트롤러,,"public void StartSequence(IReadOnlyList<AudioSet> sets)
+        {"
+PlaybackController.cs,AudioPlayback.Core,PlaybackController,Method,StartSingle,void,string filePath,사용됨,4,104,오디오 재생을 순서/중단/상태와 함께 제어하는 컨트롤러,,"public void StartSingle(string filePath)
+        {"
+PlaybackController.cs,AudioPlayback.Core,PlaybackController,Method,StartSingleLoop,void,string filePath,사용됨,2,131,오디오 재생을 순서/중단/상태와 함께 제어하는 컨트롤러,,"public void StartSingleLoop(string filePath)
+        {"
+PlaybackController.cs,AudioPlayback.Core,PlaybackController,Method,Stop,void,,사용됨,29,211,재생 중단/취소,,"public void Stop()
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Field,_dbState,DbState,,사용됨,6,171,클래스 내부 상태/설정 보관 필드,,private DbState _dbState;
+UpdateManager.cs,After20HoursWin,DownloadPlan,Field,_downloadState,DownloadState,,사용됨,11,173,클래스 내부 상태/설정 보관 필드,,private DownloadState _downloadState;
+UpdateManager.cs,After20HoursWin,DownloadPlan,Field,_exeDir,string,,사용됨,7,159,설정/고정값으로 쓰는 상수,,private readonly string _exeDir;
+UpdateManager.cs,After20HoursWin,DownloadPlan,Field,_ftpCred,NetworkCredential,,사용됨,4,168,클래스 내부 상태/설정 보관 필드,,private readonly NetworkCredential _ftpCred;
+UpdateManager.cs,After20HoursWin,DownloadPlan,Field,_iniPath,string,,사용됨,12,160,설정/고정값으로 쓰는 상수,,private readonly string _iniPath;
+UpdateManager.cs,After20HoursWin,DownloadPlan,Field,_programName,string,,사용됨,3,158,UI/DB 컬럼명 또는 표시명으로 쓰는 문자열 상수(필드명 일관성 유지),,private readonly string _programName;
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,ApplyWordProgressMigration,void,"string sourceDbPath, string targetDbPath",사용됨,2,350,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private void ApplyWordProgressMigration(string sourceDbPath, string targetDbPath)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,FtpDownloadFileAsync,Task,"Uri uri, string localPath, CancellationToken token",사용됨,2,563,비동기 작업(파일/네트워크/IO 또는 장시간 처리),,"private async Task FtpDownloadFileAsync(Uri uri, string localPath, CancellationToken token)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,FtpReadTextAsync,Task<string>,Uri uri,사용됨,2,416,비동기 작업(파일/네트워크/IO 또는 장시간 처리),,"private async Task<string> FtpReadTextAsync(Uri uri)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,Log,void,string msg,사용됨,18,713,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private void Log(string msg)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,NormalizeVersion,string,string s,사용됨,6,690,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private static string NormalizeVersion(string s)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,ParseUpdateTxt,ServerUpdateInfo,string text,사용됨,2,434,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private ServerUpdateInfo ParseUpdateTxt(string text)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,RunOnAppExit,void,IWin32Window owner,사용됨,2,252,역할 추정 필요(코드 흐름에 따라 확정 가능),,"public void RunOnAppExit(IWin32Window owner)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,RunOnAppStartAsync,Task,IWin32Window owner,사용됨,2,208,비동기 작업(파일/네트워크/IO 또는 장시간 처리),,"public async Task RunOnAppStartAsync(IWin32Window owner)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,SafeDelete,void,string path,사용됨,7,708,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private void SafeDelete(string path)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,SetDownloadState,void,DownloadState state,사용됨,4,595,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private void SetDownloadState(DownloadState state)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,Step1_LoadStatesFromIni,void,,사용됨,2,273,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private void Step1_LoadStatesFromIni()
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,Step2_TryApplyDbMigrationIfNeeded,void,IWin32Window owner,사용됨,2,297,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private void Step2_TryApplyDbMigrationIfNeeded(IWin32Window owner)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,Step4_IsAlreadyUpToDate,bool,"string programVersion, string updateVersion",사용됨,2,465,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private bool Step4_IsAlreadyUpToDate(string programVersion, string updateVersion)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,Step5_BuildDownloadPlan,DownloadPlan,"string programVersion, ServerUpdateInfo info",사용됨,2,476,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private DownloadPlan Step5_BuildDownloadPlan(string programVersion, ServerUpdateInfo info)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,Step6_AskUserToDownload,bool,IWin32Window owner,사용됨,2,513,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private bool Step6_AskUserToDownload(IWin32Window owner)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,Step7_StartBackgroundDownload,void,DownloadPlan plan,사용됨,2,529,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private void Step7_StartBackgroundDownload(DownloadPlan plan)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,StepExit_AskUserToInstall,bool,IWin32Window owner,사용됨,2,608,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private bool StepExit_AskUserToInstall(IWin32Window owner)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,StepExit_BackupWordsDb,void,,사용됨,2,619,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private void StepExit_BackupWordsDb()
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,StepExit_LaunchInstallerOrFallback,void,IWin32Window owner,사용됨,2,637,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private void StepExit_LaunchInstallerOrFallback(IWin32Window owner)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,VerifyDownloadedFileHashStub,bool,string downloadedPartPath,사용됨,2,589,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private bool VerifyDownloadedFileHashStub(string downloadedPartPath)
+        {"
+UpdateManager.cs,After20HoursWin,DownloadPlan,Method,VersionToInt,int,string v,사용됨,5,699,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private static int VersionToInt(string v)
+        {"
+UpdateManager.cs,After20HoursWin,SimpleIni,Field,_path,string,,사용됨,6,730,설정/고정값으로 쓰는 상수,,private readonly string _path;
+UpdateManager.cs,After20HoursWin,SimpleIni,Method,Load,void,,사용됨,5,739,역할 추정 필요(코드 흐름에 따라 확정 가능),,"private void Load()
+        {"
+UpdateManager.cs,After20HoursWin,SimpleIni,Method,Read,string,"string section, string key, string defaultValue",사용됨,16,776,역할 추정 필요(코드 흐름에 따라 확정 가능),,"public string Read(string section, string key, string defaultValue)
+        {"
+UpdateManager.cs,After20HoursWin,SimpleIni,Method,Save,void,,사용됨,6,793,역할 추정 필요(코드 흐름에 따라 확정 가능),,"public void Save()
+        {"
+UpdateManager.cs,After20HoursWin,SimpleIni,Method,Write,void,"string section, string key, string value",사용됨,12,783,역할 추정 필요(코드 흐름에 따라 확정 가능),,"public void Write(string section, string key, string value)
+        {"
+UpdateManager.cs,After20HoursWin,UpdateManager,Method,SafeDeleteByPattern,void,"string dir, string pattern",사용됨,3,110,업데이트 관리(설정/상태/경로/다운로드/실행),,"private void SafeDeleteByPattern(string dir, string pattern)
+        {"
+UpdateManager.cs,After20HoursWin,UpdateManager,Method,Step1_5_TryCleanupUpdatesFolder_Safe,void,,사용됨,2,61,업데이트 관리(설정/상태/경로/다운로드/실행),,"private void Step1_5_TryCleanupUpdatesFolder_Safe()
+        {"
+VoicePath.cs,AudioPlayback.Core,VoicePath,Method,BuildMp3FileName,string,"string formKey, string voiceCode, int id",사용됨,2,61,음성 파일 경로 생성/검증 유틸,,"public static string BuildMp3FileName(string formKey, string voiceCode, int id)
+        {"
+VoicePath.cs,AudioPlayback.Core,VoicePath,Method,BuildSetFolderName,string,"string formKey, string voiceCode",사용됨,2,30,음성 파일 경로 생성/검증 유틸,,"public static string BuildSetFolderName(string formKey, string voiceCode)
+        {"
+VoicePath.cs,AudioPlayback.Core,VoicePath,Method,EnsureSetFolderExists,void,"string formKey, string voiceCode",미사용 추정,1,84,음성 파일 경로 생성/검증 유틸,,"public static void EnsureSetFolderExists(string formKey, string voiceCode)
+        {"
+VoicePath.cs,AudioPlayback.Core,VoicePath,Method,FormatId4,string,int id,사용됨,2,51,음성 파일 경로 생성/검증 유틸,,"public static string FormatId4(int id)
+        {"
+VoicePath.cs,AudioPlayback.Core,VoicePath,Method,GetMp3Path,string,"string formKey, string voiceCode, int id",미사용 추정,1,74,테이블명/ID/필드명 기반으로 음성 파일 경로(.mp3/.wav) 생성,,"public static string GetMp3Path(string formKey, string voiceCode, int id)
+        {"
+VoicePath.cs,AudioPlayback.Core,VoicePath,Method,GetSetFolderPath,string,"string formKey, string voiceCode",사용됨,3,41,테이블명/ID/필드명 기반으로 음성 파일 경로(.mp3/.wav) 생성,,"public static string GetSetFolderPath(string formKey, string voiceCode)
+        {"
+VoicePath.cs,AudioPlayback.Core,VoicePath,Method,GetVoiceRootPath,string,,사용됨,2,20,테이블명/ID/필드명 기반으로 음성 파일 경로(.mp3/.wav) 생성,,"public static string GetVoiceRootPath()
+        {"
+VoicePath.cs,AudioPlayback.Core,VoicePath,Method,NormalizeToken,string,"string value, string paramName",사용됨,5,89,음성 파일 경로 생성/검증 유틸,,"private static string NormalizeToken(string value, string paramName)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,CheckedCount,int,,사용됨,6,51,진행 통계(총/체크/대기/성공률 등) 저장,,private int CheckedCount;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,CheckedRate,int,,사용됨,3,57,진행 통계(총/체크/대기/성공률 등) 저장,,private int CheckedRate;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,ThisTimeHitCount,int,,사용됨,5,56,진행 통계(총/체크/대기/성공률 등) 저장,,private int ThisTimeHitCount;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,ThisTimeHitRate,int,,사용됨,4,58,진행 통계(총/체크/대기/성공률 등) 저장,,private int ThisTimeHitRate;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,ThisTimeTryCount,int,,사용됨,6,55,진행 통계(총/체크/대기/성공률 등) 저장,,private int ThisTimeTryCount;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,TotalCount,int,,사용됨,7,49,진행 통계(총/체크/대기/성공률 등) 저장,,private int TotalCount;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,UnChecked24Count,int,,사용됨,6,53,진행 통계(총/체크/대기/성공률 등) 저장,,private int UnChecked24Count;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,UnCheckedCount,int,,사용됨,7,52,진행 통계(총/체크/대기/성공률 등) 저장,,private int UnCheckedCount;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,WaitingCount,int,,사용됨,3,54,진행 통계(총/체크/대기/성공률 등) 저장,,private int WaitingCount;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,_bs,BindingSource,,사용됨,11,37,그리드 바인딩(DataTable/BindingSource),,private BindingSource _bs = new BindingSource();
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,_bsGrid,BindingSource,,사용됨,3,68,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,private BindingSource _bsGrid = new BindingSource();
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,_conn,SqliteConnection,,사용됨,47,34,SQLite DB 연결(학습/출제 데이터 조회 및 업데이트),,private SqliteConnection _conn;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,_dt,DataTable,,사용됨,12,35,그리드 바인딩(DataTable/BindingSource),,private DataTable _dt = new DataTable();
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,_dtGrid,DataTable,,사용됨,4,67,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,private DataTable _dtGrid = new DataTable();
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,_iniPath,string,,사용됨,12,38,INI 파일 경로/섹션(학습 화면 설정 저장/로드),,private string _iniPath;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,_playback,PlaybackController,,사용됨,21,59,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,private PlaybackController _playback;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,_voiceAllIds,List<int>,,사용됨,5,63,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,private List<int> _voiceAllIds = new List<int>();
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,_voiceAllIndex,int,,사용됨,5,64,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,private int _voiceAllIndex = 0;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,_voiceAllRunning,bool,,사용됨,5,62,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,private bool _voiceAllRunning = false;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,_voiceAllUseTimer,bool,,사용됨,6,65,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,private bool _voiceAllUseTimer = false;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,bDestLanguage,bool,,사용됨,4,42,컬럼 표시/언어 옵션 플래그,,private bool bDestLanguage;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,bPronunciation,bool,,사용됨,4,43,컬럼 표시/언어 옵션 플래그,,private bool bPronunciation;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,bSecondLanguage,bool,,사용됨,4,44,컬럼 표시/언어 옵션 플래그,,private bool bSecondLanguage;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,bSecondPronunciation,bool,,사용됨,4,45,컬럼 표시/언어 옵션 플래그,,private bool bSecondPronunciation;
+frmAncestor.cs,After20HoursWin,frmAncestor,Field,bSourceLanguage,bool,,사용됨,4,40,컬럼 표시/언어 옵션 플래그,,private bool bSourceLanguage;
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,ApplyCipherKeyAndVerify,void,"SqliteConnection conn, string pw",사용됨,4,2097,SQLiteCipher 키 적용/검증(암호화 DB 접근 준비),,"private void ApplyCipherKeyAndVerify(SqliteConnection conn, string pw)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,ApplyPanelsVisibilityByTag,void,,사용됨,2,2158,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void ApplyPanelsVisibilityByTag()
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,ApplyVoiceSelectSubMenuVisibilityByFormTag,void,MenuStrip ms,사용됨,2,1435,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void ApplyVoiceSelectSubMenuVisibilityByFormTag(MenuStrip ms)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,BindControlsByNameRule,void,,사용됨,2,281,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void BindControlsByNameRule()
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,BuildUncheckedViewName,string,,사용됨,6,210,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private string BuildUncheckedViewName()
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,ExtractHeaderFromTopMenu,char,ToolStripMenuItem top,사용됨,3,1407,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private char ExtractHeaderFromTopMenu(ToolStripMenuItem top)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,ExtractHeaderFromTopMenuName,char,string menuName,사용됨,2,1418,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private char ExtractHeaderFromTopMenuName(string menuName)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,ExtractHeaderFromTopMenuText,char,string text,사용됨,2,1380,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private char ExtractHeaderFromTopMenuText(string text)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,FindMenuItemByNameOrText,ToolStripMenuItem,"ToolStripItemCollection items, string name, string textContains",사용됨,3,1473,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private ToolStripMenuItem FindMenuItemByNameOrText(ToolStripItemCollection items, string name, string textContains)
+    "
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,GetAllControls,IEnumerable<Control>,Control root,사용됨,4,268,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private IEnumerable<Control> GetAllControls(Control root)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,GetAllUnchecked24Ids,List<int>,,사용됨,3,1038,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private List<int> GetAllUnchecked24Ids()
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,GetCurrentIdSomehow,int,,사용됨,5,904,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private int GetCurrentIdSomehow()
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,GetSectionNameFromForm,string,,사용됨,9,331,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private string GetSectionNameFromForm()
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,GetSelectedMinutesOrDefault,int,,사용됨,2,1215,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private int GetSelectedMinutesOrDefault()
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,IniReadBool,bool,"string section, string key, bool defaultValue",사용됨,6,453,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private bool IniReadBool(string section, string key, bool defaultValue)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,IniReadString,string,"string section, string key, string defaultValue",사용됨,3,446,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private string IniReadString(string section, string key, string defaultValue)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,IniWriteString,void,"string section, string key, string value",사용됨,10,351,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void IniWriteString(string section, string key, string value)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,InitMp3PathsFromIniAndTag,void,int id,사용됨,11,942,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void InitMp3PathsFromIniAndTag(int id)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,InitSessionCounters,void,,사용됨,3,692,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void InitSessionCounters()
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,InitVisibilityFromIni,void,,사용됨,3,461,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void InitVisibilityFromIni()
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,InitVoiceSelectMenuFromIni,void,MenuStrip ms,사용됨,2,1498,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void InitVoiceSelectMenuFromIni(MenuStrip ms)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,LoadGridPreview,void,,사용됨,2,2136,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void LoadGridPreview()
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,LoadOneRecordToBinding,void,,사용됨,4,245,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void LoadOneRecordToBinding()
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,LoadOneRecordToBindingById,void,int id,사용됨,3,1056,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void LoadOneRecordToBindingById(int id)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,LoadUnchecked24,void,,사용됨,4,226,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void LoadUnchecked24()
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,ParseHeaderSet,HashSet<char>,string tagText,사용됨,2,1360,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private HashSet<char> ParseHeaderSet(string tagText)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,ReadOrDefaultAndPersist,string,"string section, string key, string default2",사용됨,5,912,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private string ReadOrDefaultAndPersist(string section, string key, string default2)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,RefreshProgressCounts,void,,사용됨,4,622,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void RefreshProgressCounts()
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,RunOnUi,void,Action action,사용됨,4,1082,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void RunOnUi(Action action)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,SetCheckedOneInGroup,void,"ToolStripMenuItem groupTop, char header, string twoDigits",사용됨,3,1591,암기 체크(Checked) 토글 및 DB 업데이트,,"private void SetCheckedOneInGroup(ToolStripMenuItem groupTop, char header, string twoDigits)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,SetVoiceAllUiRunning,void,bool running,사용됨,4,1090,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void SetVoiceAllUiRunning(bool running)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,StopVoiceAllInternal,void,bool resetToFirstRecord,사용됨,5,1233,재생 중단 처리(취소토큰/플래그 반영),,"private void StopVoiceAllInternal(bool resetToFirstRecord)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,Timer1_Tick,void,"object? sender, EventArgs e",사용됨,2,1275,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void Timer1_Tick(object? sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,TryParseVoiceLeafMenu,bool,"string menuName, out char header, out string twoDigits",사용됨,5,1627,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private bool TryParseVoiceLeafMenu(string menuName, out char header, out string twoDigits)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,TrySaveProgressAndLoadNext,void,,사용됨,2,556,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void TrySaveProgressAndLoadNext()
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,UpdateCountTextBoxes,void,,사용됨,4,716,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void UpdateCountTextBoxes()
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,UpdateRepeatTimeEnabled,void,,사용됨,4,1033,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void UpdateRepeatTimeEnabled()
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,UpdateThisTimeCounters,void,bool isChecked,사용됨,2,700,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void UpdateThisTimeCounters(bool isChecked)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,VoiceAllMode_CheckedChanged,void,"object? sender, EventArgs e",사용 가능(이벤트/엔트리포인트),4,1026,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void VoiceAllMode_CheckedChanged(object? sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,VoiceLeafMenu_Click,void,"object? sender, EventArgs e",사용 가능(이벤트/엔트리포인트),3,1558,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void VoiceLeafMenu_Click(object? sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,WireVoiceLeafClicks,void,ToolStripMenuItem voiceRoot,사용됨,2,1534,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void WireVoiceLeafClicks(ToolStripMenuItem voiceRoot)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,btnNext_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,419,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void btnNext_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,btnSecondLanguage_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,515,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void btnSecondLanguage_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,btnSecondPronunciation_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,520,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void btnSecondPronunciation_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,btnShowAll_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,525,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void btnShowAll_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,btnShowDestLanguage_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,505,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void btnShowDestLanguage_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,btnShowHideDestLanguage_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,371,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void btnShowHideDestLanguage_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,btnShowHidePronunciation_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,383,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void btnShowHidePronunciation_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,btnShowHideSecondLanguage_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,395,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void btnShowHideSecondLanguage_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,btnShowHideSecondPronunciation_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,407,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void btnShowHideSecondPronunciation_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,btnShowHideSouirceLanguage_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,357,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void btnShowHideSouirceLanguage_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,btnShowPronunciation_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,510,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void btnShowPronunciation_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,btnShowSourceLanguage_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,500,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void btnShowSourceLanguage_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,btnStop_Click,void,"object? sender, EventArgs e",사용 가능(이벤트/엔트리포인트),2,1227,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void btnStop_Click(object? sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,btnVoiceAll_Click,void,"object? sender, EventArgs e",사용 가능(이벤트/엔트리포인트),2,1105,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void btnVoiceAll_Click(object? sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,btnVoiceSpot_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,1004,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void btnVoiceSpot_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,dtbPronunciation_TextChanged,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,1493,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void dtbPronunciation_TextChanged(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,frmAncestor_FormClosed,void,"object sender, FormClosedEventArgs e",미사용 추정,1,204,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void frmAncestor_FormClosed(object sender, FormClosedEventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,frmAncestor_FormClosing,void,"object sender, FormClosingEventArgs e",사용 가능(이벤트/엔트리포인트),1,2153,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void frmAncestor_FormClosing(object sender, FormClosingEventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,frmAncestor_Load,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),2,88,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void frmAncestor_Load(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,mnuResetProgress_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,2035,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void mnuResetProgress_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,mnuWordsAllTable_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,1744,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void mnuWordsAllTable_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,mnuWordsStudied_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,1837,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void mnuWordsStudied_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,mnuWordsToBeStudied_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,1648,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void mnuWordsToBeStudied_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,mnuWordsToBeTriedAgain_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,1931,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void mnuWordsToBeTriedAgain_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,panel3_Paint,void,"object sender, PaintEventArgs e",미사용 추정,1,343,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void panel3_Paint(object sender, PaintEventArgs e) {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,panel3_Paint_1,void,"object sender, PaintEventArgs e",미사용 추정,1,344,학습/출제 화면(데이터 조회→표시→음성재생→체크/통계갱신),,"private void panel3_Paint_1(object sender, PaintEventArgs e) {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,test1_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,738,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void test1_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,test2_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,761,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void test2_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,test3_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,788,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void test3_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,test4_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,813,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void test4_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,test5_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,836,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void test5_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,test6_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,862,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void test6_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,ttx_1_file_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,1295,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private async void ttx_1_file_Click(object sender, EventArgs e)
+        {"
+frmAncestor.cs,After20HoursWin,frmAncestor,Method,취소ToolStripMenuItem_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,781,학습 화면 UI 이벤트 핸들러(다음/재생/체크/정지 등),이벤트 핸들러(Designer 연결 가능),"private void 취소ToolStripMenuItem_Click(object sender, EventArgs e)
+        {"
+frmMain.cs,After20HoursWin,frmMain,Field,_Ancestor,frmAncestor,,미사용 추정,1,21,메인 화면 제어(설정/DB/메뉴/업데이트/화면표시),,private frmAncestor _Ancestor;
+frmMain.cs,After20HoursWin,frmMain,Field,_Hsk5,frmHsk5,,미사용 추정,1,27,메인 화면 제어(설정/DB/메뉴/업데이트/화면표시),,private frmHsk5 _Hsk5;
+frmMain.cs,After20HoursWin,frmMain,Field,_Hsk6,frmHsk6,,미사용 추정,1,30,메인 화면 제어(설정/DB/메뉴/업데이트/화면표시),,private frmHsk6 _Hsk6;
+frmMain.cs,After20HoursWin,frmMain,Field,_MakeVoice,frmMakeVoice,,미사용 추정,1,24,메인 화면 제어(설정/DB/메뉴/업데이트/화면표시),,private frmMakeVoice _MakeVoice;
+frmMain.cs,After20HoursWin,frmMain,Field,_Words220,frmWords220,,미사용 추정,1,33,메인 화면 제어(설정/DB/메뉴/업데이트/화면표시),,private frmWords220 _Words220;
+frmMain.cs,After20HoursWin,frmMain,Field,_frmAncestor,frmAncestor,,사용됨,9,19,메인 화면 제어(설정/DB/메뉴/업데이트/화면표시),,private frmAncestor _frmAncestor;
+frmMain.cs,After20HoursWin,frmMain,Field,_frmHsk5,frmHsk5,,사용됨,9,25,메인 화면 제어(설정/DB/메뉴/업데이트/화면표시),,private frmHsk5 _frmHsk5;
+frmMain.cs,After20HoursWin,frmMain,Field,_frmHsk6,frmHsk6,,사용됨,9,28,메인 화면 제어(설정/DB/메뉴/업데이트/화면표시),,private frmHsk6 _frmHsk6;
+frmMain.cs,After20HoursWin,frmMain,Field,_frmMakeVoice,frmMakeVoice,,사용됨,9,22,메인 화면 제어(설정/DB/메뉴/업데이트/화면표시),,private frmMakeVoice _frmMakeVoice;
+frmMain.cs,After20HoursWin,frmMain,Field,_frmWords220,frmWords220,,사용됨,9,31,메인 화면 제어(설정/DB/메뉴/업데이트/화면표시),,private frmWords220 _frmWords220;
+frmMain.cs,After20HoursWin,frmMain,Field,_updater,UpdateManager,,사용됨,4,34,메인 화면 제어(설정/DB/메뉴/업데이트/화면표시),,private UpdateManager _updater;
+frmMain.cs,After20HoursWin,frmMain,Method,AncestorToolStripMenuItem_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,82,메인 폼 UI 이벤트 핸들러(버튼/메뉴 동작),이벤트 핸들러(Designer 연결 가능),"private void AncestorToolStripMenuItem_Click(object sender, EventArgs e)
+        {"
+frmMain.cs,After20HoursWin,frmMain,Method,EncryptDbToNewFile_SqlCipherExport,void,"string plainPath, string encryptedPath, string password",사용됨,2,288,메인 화면 제어(설정/DB/메뉴/업데이트/화면표시),,"private void EncryptDbToNewFile_SqlCipherExport(string plainPath, string encryptedPath, string password)
+        {"
+frmMain.cs,After20HoursWin,frmMain,Method,button1_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,77,메인 폼 UI 이벤트 핸들러(버튼/메뉴 동작),이벤트 핸들러(Designer 연결 가능),"private void button1_Click(object sender, EventArgs e)
+        {"
+frmMain.cs,After20HoursWin,frmMain,Method,frmMain_Load,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,59,메인 폼 UI 이벤트 핸들러(버튼/메뉴 동작),이벤트 핸들러(Designer 연결 가능),"private void frmMain_Load(object sender, EventArgs e)
+        {"
+frmMain.cs,After20HoursWin,frmMain,Method,mnuEncryptDb_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,230,메인 폼 UI 이벤트 핸들러(버튼/메뉴 동작),이벤트 핸들러(Designer 연결 가능),"private void mnuEncryptDb_Click(object sender, EventArgs e)
+        {"
+frmMain.cs,After20HoursWin,frmMain,Method,mnuHsk5_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,660,메인 폼 UI 이벤트 핸들러(버튼/메뉴 동작),이벤트 핸들러(Designer 연결 가능),"private void mnuHsk5_Click(object sender, EventArgs e)
+        {"
+frmMain.cs,After20HoursWin,frmMain,Method,mnuHsk6_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,708,메인 폼 UI 이벤트 핸들러(버튼/메뉴 동작),이벤트 핸들러(Designer 연결 가능),"private void mnuHsk6_Click(object sender, EventArgs e)
+        {"
+frmMain.cs,After20HoursWin,frmMain,Method,mnuHttpVoice_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,554,메인 폼 UI 이벤트 핸들러(버튼/메뉴 동작),이벤트 핸들러(Designer 연결 가능),"private async void mnuHttpVoice_Click(object sender, EventArgs e)
+        {"
+frmMain.cs,After20HoursWin,frmMain,Method,mnuMakeVoiceToolStripMenuItem_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,105,메인 폼 UI 이벤트 핸들러(버튼/메뉴 동작),이벤트 핸들러(Designer 연결 가능),"private void mnuMakeVoiceToolStripMenuItem_Click(object sender, EventArgs e)
+        {"
+frmMain.cs,After20HoursWin,frmMain,Method,mnuOneVoiceDown_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,453,메인 폼 UI 이벤트 핸들러(버튼/메뉴 동작),이벤트 핸들러(Designer 연결 가능),"private async void mnuOneVoiceDown_Click(object sender, EventArgs e)
+        {"
+frmMain.cs,After20HoursWin,frmMain,Method,mnuWords220_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,684,메인 폼 UI 이벤트 핸들러(버튼/메뉴 동작),이벤트 핸들러(Designer 연결 가능),"private void mnuWords220_Click(object sender, EventArgs e)
+        {"
+frmMain.cs,After20HoursWin,frmMain,Method,mp3FilesToolStripMenuItem_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,128,메인 폼 UI 이벤트 핸들러(버튼/메뉴 동작),이벤트 핸들러(Designer 연결 가능),"private void mp3FilesToolStripMenuItem_Click(object sender, EventArgs e)
+        {"
+frmMain.cs,After20HoursWin,frmMain,Method,multiFilesToolStripMenuItem_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,178,메인 폼 UI 이벤트 핸들러(버튼/메뉴 동작),이벤트 핸들러(Designer 연결 가능),"private void multiFilesToolStripMenuItem_Click(object sender, EventArgs e)
+        {"
+frmMakeVoice.cs,After20HoursWin,frmMakeVoice,Field,_azureSpeechKey,string,,사용됨,5,25,음성 파일 생성(테이블/필드/보이스 선택→TTS 생성→파일 저장),,private string _azureSpeechKey;
+frmMakeVoice.cs,After20HoursWin,frmMakeVoice,Method,ApplyCipherKeyAndVerify,void,"SqliteConnection conn, string password",사용됨,4,689,음성 파일 생성(테이블/필드/보이스 선택→TTS 생성→파일 저장),,"private static void ApplyCipherKeyAndVerify(SqliteConnection conn, string password)
+        {"
+frmMakeVoice.cs,After20HoursWin,frmMakeVoice,Method,ApplyReplaceRule,string,string text,사용됨,2,53,음성 파일 생성(테이블/필드/보이스 선택→TTS 생성→파일 저장),,"private string ApplyReplaceRule(string text)
+        {"
+frmMakeVoice.cs,After20HoursWin,frmMakeVoice,Method,BuildSsml,string,"string voiceName, string text, string speedText",사용됨,2,504,음성 파일 생성(테이블/필드/보이스 선택→TTS 생성→파일 저장),,"private string BuildSsml(string voiceName, string text, string speedText)
+        {"
+frmMakeVoice.cs,After20HoursWin,frmMakeVoice,Method,EnsureTableAndColumnExistAsync,Task,"SqliteConnection conn, string tableName, string columnName",사용됨,2,423,음성 파일 생성(테이블/필드/보이스 선택→TTS 생성→파일 저장),,"private async Task EnsureTableAndColumnExistAsync(SqliteConnection conn, string tableName, string columnName)
+        {"
+frmMakeVoice.cs,After20HoursWin,frmMakeVoice,Method,FillFromToBySelectedTableAsync,Task,,사용됨,2,64,음성 파일 생성(테이블/필드/보이스 선택→TTS 생성→파일 저장),,"private async Task FillFromToBySelectedTableAsync()
+        {"
+frmMakeVoice.cs,After20HoursWin,frmMakeVoice,Method,GetAzureSpeechKeyOrThrow,string,,사용됨,2,712,음성 파일 생성(테이블/필드/보이스 선택→TTS 생성→파일 저장),,"private string GetAzureSpeechKeyOrThrow()
+        {"
+frmMakeVoice.cs,After20HoursWin,frmMakeVoice,Method,InitProgress,void,int total,사용됨,2,667,음성 파일 생성(테이블/필드/보이스 선택→TTS 생성→파일 저장),,"private void InitProgress(int total)
+        {"
+frmMakeVoice.cs,After20HoursWin,frmMakeVoice,Method,NormalizeRate,string,string speedText,사용됨,2,523,음성 파일 생성(테이블/필드/보이스 선택→TTS 생성→파일 저장),,"private string NormalizeRate(string speedText)
+        {"
+frmMakeVoice.cs,After20HoursWin,frmMakeVoice,Method,OpenWordsDbOrThrow,SqliteConnection,,사용됨,3,398,음성 파일 생성(테이블/필드/보이스 선택→TTS 생성→파일 저장),,"private SqliteConnection OpenWordsDbOrThrow()
+        {"
+frmMakeVoice.cs,After20HoursWin,frmMakeVoice,Method,SecurityElementEscape,string,string input,사용됨,2,551,음성 파일 생성(테이블/필드/보이스 선택→TTS 생성→파일 저장),,"private string SecurityElementEscape(string input)
+        {"
+frmMakeVoice.cs,After20HoursWin,frmMakeVoice,Method,SetProgress,void,"int value, int total, int success, int skipped, int failed",사용됨,5,678,음성 파일 생성(테이블/필드/보이스 선택→TTS 생성→파일 저장),,"private void SetProgress(int value, int total, int success, int skipped, int failed)
+        {"
+frmMakeVoice.cs,After20HoursWin,frmMakeVoice,Method,btnMakeVoice_Click,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,226,사용자 버튼 클릭 처리(선택 조건으로 음성 파일 생성 시작),이벤트 핸들러(Designer 연결 가능),"private async void btnMakeVoice_Click(object sender, EventArgs e)
+        {"
+frmMakeVoice.cs,After20HoursWin,frmMakeVoice,Method,cbLanguage_SelectedIndexChanged,void,"object sender, EventArgs e",사용 가능(이벤트/엔트리포인트),1,563,콤보박스 선택 변경에 따른 UI/옵션/목록 갱신,이벤트 핸들러(Designer 연결 가능),"private void cbLanguage_SelectedIndexChanged(object sender, EventArgs e)
+        {"
+frmMakeVoice.cs,After20HoursWin,frmMakeVoice,Method,cbWordKind_SelectionChangeCommitted,void,"object sender, EventArgs e",사용됨,2,48,음성 파일 생성(테이블/필드/보이스 선택→TTS 생성→파일 저장),,"private async void cbWordKind_SelectionChangeCommitted(object sender, EventArgs e)
+        {"

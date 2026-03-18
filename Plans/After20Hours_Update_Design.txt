@@ -1,0 +1,300 @@
+After20Hours Windows Version – Update System Design Document
+
+Document Date: 2026-03-07
+
+------------------------------------------------------------------------
+
+1. Purpose of This Document
+
+This document describes the update system architecture for the Windows
+version of the After20Hours program.
+
+The goal of this design is:
+
+-   Simplicity
+-   Reliability
+-   Easy debugging
+-   Minimal risk of update failure
+-   Clear separation between program version information and user
+    configuration
+
+This document is intended to serve as a long‑term reference for:
+
+-   debugging
+-   maintenance
+-   redesign
+-   future platform migration (especially mobile versions)
+
+------------------------------------------------------------------------
+
+2. Design Philosophy
+
+Earlier designs attempted to update individual files by comparing the
+local program directory with the server directory.
+
+However this approach introduced several risks:
+
+-   Complex logic
+-   Hard to debug
+-   Many edge cases
+-   Risk of partial update failures
+-   Difficult handling of database files
+
+Therefore the system was redesigned with the following principle:
+
+The program itself does not update files directly.
+Instead it downloads and executes a Setup installer which performs the
+update.
+
+This approach significantly simplifies the update mechanism.
+
+------------------------------------------------------------------------
+
+3. Key Principles
+
+1.  No separate updater executable is required.
+2.  Updates are performed through Setup installer execution.
+3.  Program version information is stored in a dedicated INI file.
+4.  User configuration is stored separately and not modified during
+    updates.
+5.  Update prompts are limited to once every 7 days.
+6.  Users can manually trigger updates from the program menu.
+7.  Database updates may reset user data; therefore a notice must be
+    shown.
+
+------------------------------------------------------------------------
+
+4. File Structure
+
+Example program directory:
+
+After20Hours/ │ ├─ After20Hours.exe ├─ After20Hours.INI ├─
+ProgramVersion.INI │ ├─ DATA/ │ └─ DB/ │ └─ WordsDB.db │ └─ Backup/ └─
+WordsDB_before_update.db
+
+------------------------------------------------------------------------
+
+5. ProgramVersion.INI (Local Version Information)
+
+This file stores program version information and update check date.
+
+Example:
+
+[ProgramVersion] Version=20260228 CheckedDate=20260301
+
+Fields:
+
+Version
+Current installed program version.
+
+CheckedDate
+Last date when the update check prompt was shown to the user.
+
+Important:
+
+This file must be included in the installer so that the version value is
+updated after installation.
+
+------------------------------------------------------------------------
+
+6. After20Hours.INI (User Configuration)
+
+This file stores user settings and preferences.
+
+Examples of possible contents:
+
+-   learning settings
+-   UI preferences
+-   user options
+
+Important rule:
+
+This file should NOT be overwritten during updates.
+
+It must be excluded from installer overwrite operations.
+
+------------------------------------------------------------------------
+
+7. Server File: VersionInfo.INI
+
+The server stores update information in a configuration file.
+
+Example:
+
+VERSION=20260307 SETUPFILE=Setup_20260307.exe NOTICE=Updating may change
+or reset user learning records.
+
+Fields:
+
+VERSION
+Latest program version on the server.
+
+SETUPFILE
+Name of the installer file to download.
+
+NOTICE
+Optional message displayed to users before update.
+
+------------------------------------------------------------------------
+
+8. Update Detection Process
+
+When the program starts:
+
+1.  Download and read VersionInfo.INI from the server.
+2.  Read ProgramVersion.INI locally.
+3.  Compare server version with local version.
+4.  If server version is higher, an update is available.
+5.  Compare CheckedDate with today’s date.
+6.  If less than 7 days have passed since the last check, skip the
+    update prompt.
+7.  If 7 days or more have passed, display the update notification.
+8.  Update CheckedDate to today’s date.
+
+Date comparison must use DateTime conversion, not numeric subtraction.
+
+------------------------------------------------------------------------
+
+9. User Notification
+
+If update conditions are met, display a message similar to:
+
+“A new update is available.
+Do you want to install it now?
+
+{NOTICE from server}
+
+You can also install updates later from the program menu.”
+
+Users may choose:
+
+Yes → proceed to update
+
+No → continue running the program
+
+------------------------------------------------------------------------
+
+10. Update Installation Process
+
+If the user agrees to install the update:
+
+1.  Download the installer specified by SETUPFILE.
+2.  Save the installer locally.
+3.  Verify download completion.
+4.  Execute the installer.
+5.  Close the main program.
+6.  Installer performs update.
+7.  After installation, the installer launches After20Hours.exe.
+
+Important:
+
+The installer must launch the program after installation.
+
+------------------------------------------------------------------------
+
+11. Manual Update Menu
+
+The program will provide a menu option:
+
+Menu → Check for Updates
+
+Manual updates differ from automatic checks:
+
+Automatic check: - obeys 7‑day rule
+
+Manual update: - ignores 7‑day restriction - checks server immediately
+
+Both paths should reuse the same update installation method.
+
+------------------------------------------------------------------------
+
+12. Database Handling (WordsDB.db)
+
+WordsDB.db contains both:
+
+-   core program learning data
+-   user learning progress
+
+Currently the Windows version does not separate these databases.
+
+Therefore updates may overwrite this file.
+
+When the installer includes WordsDB.db:
+
+-   user learning records may be reset
+-   the NOTICE message must inform users
+
+Future versions (especially mobile) may split this database into:
+
+Core database
+User progress database
+
+------------------------------------------------------------------------
+
+13. Database Backup Strategy
+
+To allow potential recovery of user data:
+
+Before running the installer:
+
+Create a backup copy:
+
+Backup/WordsDB_before_update.db
+
+This allows future versions to attempt recovery or migration.
+
+Backup should overwrite the previous backup rather than accumulate
+multiple files.
+
+------------------------------------------------------------------------
+
+14. Installer Types
+
+Two types of installers may exist:
+
+Full installation:
+
+Setup_YYYYMMDD.exe
+
+Contains: - program files - database files
+
+Partial update:
+
+Update_YYYYMMDD.exe
+
+Contains: - selected updated files
+
+The program does not interpret filenames.
+It only downloads the installer specified in VersionInfo.INI.
+
+------------------------------------------------------------------------
+
+15. Future Improvements
+
+Possible improvements for future versions:
+
+1.  Separate user database and core database.
+2.  Database migration scripts.
+3.  Differential patch updates.
+4.  Digital signature verification.
+5.  Secure transport (HTTPS instead of FTP).
+
+These improvements are not necessary for the current design.
+
+------------------------------------------------------------------------
+
+16. Summary
+
+The update system follows these principles:
+
+-   Simple architecture
+-   Installer‑based update
+-   Minimal runtime logic
+-   Separate user configuration
+-   Clear version control
+-   Controlled update frequency
+
+This design prioritizes stability and maintainability over update
+granularity.
+
+------------------------------------------------------------------------
